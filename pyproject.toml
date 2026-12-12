@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "databricks-cost-audit"
+version = "0.1.0"
+description = "Find and price wasted Databricks spend using Unity Catalog system tables."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = []          # runs inside Databricks, which provides pyspark
+
+[project.optional-dependencies]
+dev = ["pyspark>=4.0,<5", "pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cost_audit = ["sql/**/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

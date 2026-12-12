@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Databricks cost audit 2026-11-17</title><style>
+body{font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;margin:2rem auto;max-width:1100px;
+color:#1d2433;padding:0 1rem;line-height:1.45}
+h1{margin-bottom:.2rem}h2{margin-top:2.2rem;border-bottom:1px solid #e3e6ec;padding-bottom:.3rem}
+.meta{color:#5b6475;margin-top:0}
+.kpis{display:flex;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}
+.kpi{border:1px solid #e3e6ec;border-radius:8px;padding:.8rem 1rem;min-width:200px}
+.kpi .v{font-size:1.6rem;font-weight:600}.kpi .l{color:#5b6475;font-size:.85rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:.6rem 0}
+th,td{border-bottom:1px solid #e3e6ec;padding:.45rem .5rem;text-align:left;vertical-align:top}
+th{background:#f6f7f9;font-weight:600}td.n{text-align:right;white-space:nowrap}
+.bar{background:#2f6fde;height:8px;border-radius:4px;margin-top:4px}
+.conf{font-size:.75rem;padding:1px 6px;border-radius:10px;background:#eef1f6;white-space:nowrap}
+.conf.high{background:#dff3e6}.conf.low{background:#fbefd9}
+ul.assume li{margin:.2rem 0;color:#3b4252}
+</style></head><body>
+<h1>Databricks cost audit</h1>
+<p class='meta'>Window 2026-11-17 to 2026-12-01 (end exclusive) &middot; generated 2026-12-12 05:58 UTC</p>
+<div class='kpis'>
+<div class='kpi'><div class='v'>$2,635</div><div class='l'>Spend in window</div></div>
+<div class='kpi'><div class='v'>$5,722</div><div class='l'>Monthly run rate</div></div>
+<div class='kpi'><div class='v'>$1,280</div><div class='l'>Estimated recoverable per month (22%)</div></div>
+</div>
+<h2>Top 4 savings</h2>
+<table><thead><tr><th>#</th><th>Finding</th><th>Monthly saving</th><th>Confidence</th><th>Evidence</th><th>Fix</th></tr></thead><tbody><tr><td class="n">1</td><td><b>All-purpose cluster running while idle</b><br>shared-analytics (cluster, workspace 2222)</td><td>$590<div class='bar' style='width:100%'></div></td><td><span class='conf medium'>medium</span></td><td>Idle 4200 of 10080 running minutes; longest idle stretch 180 min; auto-termination is off.</td><td>Set auto-termination to 20 minutes or less, and enforce it with a cluster policy.</td></tr><tr><td class="n">2</td><td><b>SQL warehouse slow to auto-stop</b><br>BI Warehouse (warehouse, workspace 2222)</td><td>$525<div class='bar' style='width:88%'></div></td><td><span class='conf medium'>medium</span></td><td>PRO MEDIUM warehouse; auto-stop 120 min; billed on 10 days.</td><td>Lower auto-stop to 10 minutes (5 for serverless), or move the warehouse to serverless.</td></tr><tr><td class="n">3</td><td><b>Scheduled job running on all-purpose compute</b><br>nightly_sales_etl (job, workspace 2222)</td><td>$107<div class='bar' style='width:18%'></div></td><td><span class='conf high'>high</span></td><td>Runs on all-purpose cluster shared-analytics. Jobs compute lists at 27% of the all-purpose DBU price.</td><td>Point the job at a job cluster (or serverless jobs compute) instead of the shared all-purpose cluster. Same code, cheaper DBU rate.</td></tr><tr><td class="n">4</td><td><b>All-purpose cluster running while idle</b><br>ds-sandbox (cluster, workspace 2222)</td><td>$58.09<div class='bar' style='width:9%'></div></td><td><span class='conf medium'>medium</span></td><td>Idle 1200 of 2100 running minutes; longest idle stretch 120 min; auto-termination is 120 min.</td><td>Set auto-termination to 20 minutes or less, and enforce it with a cluster policy.</td></tr></tbody></table>
+<h2>Settings to change</h2>
+<table><thead><tr><th>Finding</th><th>Resource</th><th>Workspace</th><th>Spend in window</th><th>Evidence</th><th>Fix</th></tr></thead><tbody><tr><td>Auto-termination off or set too long</td><td>shared-analytics</td><td>2222</td><td class="n">$815</td><td>Auto-termination is off.</td><td>Set auto-termination to 20 minutes or less; enforce with a cluster policy.</td></tr><tr><td>Auto-termination off or set too long</td><td>ds-sandbox</td><td>2222</td><td class="n">$56.17</td><td>Auto-termination is 120 minutes.</td><td>Set auto-termination to 20 minutes or less; enforce with a cluster policy.</td></tr></tbody></table>
+<h2>Spend nobody owns</h2>
+<table><thead><tr><th>Resource</th><th>Untagged spend in window</th><th>Evidence</th><th>Fix</th></tr></thead><tbody><tr><td>Workspace 2222</td><td class="n">$291</td><td>12% of this spend lacks tag(s): team.</td><td>Require tags through cluster policies, budget policies and job templates.</td></tr><tr><td>Account-level usage (no workspace)</td><td class="n">$0.15</td><td>100% of this spend lacks tag(s): team.</td><td>Require tags through cluster policies, budget policies and job templates.</td></tr></tbody></table>
+<h2>Where the money goes</h2>
+<h3>Spend by product and SKU</h3>
+<table><thead><tr><th>Product</th><th>SKU</th><th>Cost</th></tr></thead><tbody><tr><td>SQL</td><td>PREMIUM_SQL_PRO_COMPUTE</td><td class="n">$1,331</td></tr><tr><td>ALL_PURPOSE</td><td>PREMIUM_ALL_PURPOSE_COMPUTE</td><td class="n">$872</td></tr><tr><td>SQL</td><td>PREMIUM_SERVERLESS_SQL_COMPUTE</td><td class="n">$235</td></tr><tr><td>JOBS</td><td>PREMIUM_JOBS_COMPUTE</td><td class="n">$159</td></tr><tr><td>JOBS</td><td>PREMIUM_JOBS_COMPUTE_(PHOTON)</td><td class="n">$37.80</td></tr><tr><td>NETWORKING</td><td>PREMIUM_JOBS_COMPUTE</td><td class="n">$0.15</td></tr></tbody></table>
+<h3>Most expensive jobs</h3>
+<table><thead><tr><th>Job</th><th>Workspace</th><th>Runs</th><th>Cost</th></tr></thead><tbody><tr><td>customer_360_build</td><td>1111</td><td class="n">14</td><td class="n">$143</td></tr><tr><td>pandas_feature_job</td><td>1111</td><td class="n">14</td><td class="n">$37.80</td></tr><tr><td>hourly_ping_ingest</td><td>1111</td><td class="n">336</td><td class="n">$8.40</td></tr><tr><td>flaky_reconcile</td><td>1111</td><td class="n">14</td><td class="n">$7.88</td></tr><tr><td>one_off_test</td><td>1111</td><td class="n">1</td><td class="n">$0.15</td></tr></tbody></table>
+<h3>Most expensive compute (job clusters rolled up to their job)</h3>
+<table><thead><tr><th>Compute</th><th>Source</th><th>Owner</th><th>Clusters</th><th>Cost</th></tr></thead><tbody><tr><td>shared-analytics</td><td>UI</td><td>alice@example.com</td><td class="n">1</td><td class="n">$815</td></tr><tr><td>customer_360_build</td><td>JOB</td><td>svc-etl@example.com</td><td class="n">14</td><td class="n">$143</td></tr><tr><td>ds-sandbox</td><td>UI</td><td>bob@example.com</td><td class="n">1</td><td class="n">$56.17</td></tr><tr><td>pandas_feature_job</td><td>JOB</td><td>dave@example.com</td><td class="n">14</td><td class="n">$37.80</td></tr><tr><td>hourly_ping_ingest</td><td>JOB</td><td>svc-etl@example.com</td><td class="n">336</td><td class="n">$8.40</td></tr><tr><td>flaky_reconcile</td><td>JOB</td><td>carol@example.com</td><td class="n">14</td><td class="n">$7.88</td></tr><tr><td>one_off_test</td><td>JOB</td><td>erin@example.com</td><td class="n">1</td><td class="n">$0.15</td></tr></tbody></table>
+<h3>SQL warehouses</h3>
+<table><thead><tr><th>Warehouse</th><th>Type</th><th>Size</th><th>Auto-stop (min)</th><th>Cost</th></tr></thead><tbody><tr><td>BI Warehouse</td><td>PRO</td><td>MEDIUM</td><td class="n">120</td><td class="n">$1,331</td></tr><tr><td>Serverless Starter</td><td>SERVERLESS</td><td>SMALL</td><td class="n">10</td><td class="n">$235</td></tr></tbody></table>
+<h3>Spend by tag</h3>
+<table><thead><tr><th>Tag value</th><th>Cost</th></tr></thead><tbody><tr><td>analytics</td><td class="n">$2,146</td></tr><tr><td>(untagged)</td><td class="n">$292</td></tr><tr><td>data-eng</td><td class="n">$151</td></tr><tr><td>ml</td><td class="n">$37.95</td></tr><tr><td>finance</td><td class="n">$7.88</td></tr></tbody></table>
+<h2>Method and assumptions</h2><ul class='assume'>
+<li>Costs are list prices from system.billing.list_prices (USD). They cover Databricks DBUs only; cloud VM and storage costs for classic compute are extra.</li>
+<li>Monthly figures scale the window to 30.4 days.</li>
+<li>An idle minute is one where cluster-average CPU is under 5%. Idle savings count idle time past 20 minutes in each idle stretch.</li>
+<li>Warehouse savings assume one idle tail per active day, cut to 10 minutes.</li>
+<li>The total avoids double counting: on each resource it keeps only the largest of overlapping findings and caps the saving at that resource&#x27;s spend.</li>
+</ul></body></html>

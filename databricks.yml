@@ -1,0 +1,36 @@
+# Databricks cost audit, packaged as a Databricks Asset Bundle (now called Declarative Automation Bundles).
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+#   databricks bundle run cost_audit -t dev
+bundle:
+  name: databricks-cost-audit
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog that holds the audit's output schema (reports volume and findings table).
+    default: main
+  schema:
+    description: Schema the bundle creates for the audit's output. Development mode prefixes it per user.
+    default: cost_audit
+  lookback_days:
+    description: Days of billing history to audit.
+    default: "30"
+  discount_rate:
+    description: Negotiated discount off list price, 0 to 1. System tables only carry list prices.
+    default: "0"
+  required_tags:
+    description: Comma-separated tag keys every resource should carry.
+    default: team
+
+targets:
+  dev:
+    default: true
+    mode: development          # prefixes resource names and pauses schedules
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

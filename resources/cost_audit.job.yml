@@ -1,0 +1,34 @@
+resources:
+  schemas:
+    cost_audit:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: Output of the Databricks cost audit (reports and findings history).
+
+  volumes:
+    reports:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.cost_audit.name}
+      name: reports
+      volume_type: MANAGED
+
+  jobs:
+    cost_audit:
+      name: databricks-cost-audit
+      description: Weekly cost audit on Unity Catalog system tables. Writes a ranked waste report.
+      schedule:
+        quartz_cron_expression: "0 0 7 ? * MON"
+        timezone_id: UTC
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: run_audit
+          # No cluster spec: runs on serverless jobs compute, so the audit itself costs very little.
+          notebook_task:
+            notebook_path: ../notebooks/run_cost_audit.py
+            base_parameters:
+              lookback_days: ${var.lookback_days}
+              discount_rate: ${var.discount_rate}
+              required_tags: ${var.required_tags}
+              tag_key: team
+              output_dir: /Volumes/${var.catalog}/${resources.schemas.cost_audit.name}/reports
+              findings_table: ${var.catalog}.${resources.schemas.cost_audit.name}.findings
